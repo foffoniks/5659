@@ -32,7 +32,7 @@ jobs:
               kotlinOptions { jvmTarget = "17" }
               packaging { jniLibs { useLegacyPackaging = true } }
           }
-          dependencies { implementation("cz.adaptech.tesseract4android:tesseract4android:4.7.0") }
+          dependencies { implementation("com.github.adaptech-cz:Tesseract4Android:4.7.0") }
           EOF_FILE
           mkdir -p app/src/main
           cat > app/src/main/AndroidManifest.xml <<'EOF_FILE'
@@ -474,7 +474,7 @@ jobs:
           EOF_FILE
           cat > settings.gradle.kts <<'EOF_FILE'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral(); maven("https://jitpack.io") } }
           rootProject.name = "ColorHelper"
           include(":app")
           EOF_FILE
@@ -483,4 +483,3 @@ jobs:
         with:
           name: ColorHelper-apk
           path: app/build/outputs/apk/debug/*.apk
-
