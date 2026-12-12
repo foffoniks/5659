@@ -148,7 +148,7 @@ jobs:
                   val img = Bitmap.createBitmap(w + 20, h + 20, Bitmap.Config.ARGB_8888)
                   img.eraseColor(Color.WHITE); img.setPixels(out, 0, w, 10, 10, w, h)
                   t.setImage(img)
-                  val text = (t.utf8Text ?: "").uppercase().replace('Ё', 'Е').filter { it in 'А'..'Я' }
+                  val text = (t.getUTF8Text() ?: "").uppercase().replace('Ё', 'Е').filter { it in 'А'..'Я' }
                   img.recycle()
                   if (text.isEmpty()) return -1
                   var best = -1; var bd = 99
@@ -483,4 +483,3 @@ jobs:
         with:
           name: ColorHelper-apk
           path: app/build/outputs/apk/debug/*.apk
-
